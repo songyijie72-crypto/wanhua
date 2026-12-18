@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>万花智能 AI｜信阳本地商家 AI 客服，顾客问题自动回</title>
+<meta name="description" content="帮信阳餐饮、美发、教培商家搭建 AI 客服与预约助手：微信扫码咨询、24 小时自动回复、预约自动收集。先免费做样品，看效果再决定。">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  :root { --ink:#141a2e; --sub:#5b6478; --blue:#3b5bdb; --blue2:#7048e8; --bg:#f6f7fb; --card:#fff; --line:#e6e9f2; --green:#07c160; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+  .wrap { max-width:680px; margin:0 auto; padding:0 16px 110px; }
+  header { background:radial-gradient(120% 140% at 80% 0%, #7048e8 0%, #3b5bdb 45%, #1c2a5e 100%); color:#fff; padding:44px 20px 36px; text-align:center; }
+  .badge { display:inline-block; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.45); border-radius:999px; padding:3px 14px; font-size:13px; margin-bottom:16px; }
+  header h1 { font-size:30px; line-height:1.35; margin-bottom:12px; letter-spacing:.5px; }
+  header p { font-size:15px; opacity:.94; }
+  .hero-points { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+  .hero-points span { background:rgba(255,255,255,.14); border-radius:999px; padding:4px 12px; font-size:13px; }
+  .phone { max-width:340px; margin:26px auto 0; background:#fff; border-radius:26px; padding:14px 14px 18px; color:var(--ink); text-align:left; box-shadow:0 18px 40px rgba(10,16,50,.35); }
+  .phone .bar { display:flex; align-items:center; gap:8px; padding-bottom:10px; border-bottom:1px solid var(--line); margin-bottom:12px; }
+  .avatar { width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--blue2)); color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:15px; }
+  .phone .bar b { font-size:15px; } .phone .bar small { display:block; color:var(--green); font-size:12px; }
+  .msg { max-width:86%; padding:8px 12px; border-radius:14px; font-size:14px; margin-bottom:8px; white-space:pre-wrap; }
+  .msg.bot { background:#eef1fb; border-bottom-left-radius:4px; }
+  .msg.user { background:var(--blue); color:#fff; margin-left:auto; border-bottom-right-radius:4px; }
+  .msg .time { display:block; font-size:11px; opacity:.55; margin-top:3px; }
+  section { margin-top:34px; }
+  h2 { font-size:21px; margin-bottom:6px; }
+  .sub { color:var(--sub); font-size:14px; margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:12px; }
+  .card h3 { font-size:16px; margin-bottom:4px; }
+  .card .desc { color:var(--sub); font-size:14px; }
+  .pain { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pain .card { margin:0; text-align:center; padding:16px 10px; }
+  .pain .big { font-size:22px; margin-bottom:4px; }
+  .pain p { font-size:13px; color:var(--sub); }
+  .tabs { display:flex; gap:8px; margin-bottom:12px; }
+  .tabs button { flex:1; border:1px solid var(--line); background:#fff; border-radius:12px; padding:10px 4px; font-size:15px; cursor:pointer; color:var(--sub); }
+  .tabs button.on { background:var(--blue); color:#fff; border-color:var(--blue); font-weight:700; }
+  .chat { background:#f1f4fb; border-radius:14px; padding:12px; height:250px; overflow-y:auto; }
+  .qs { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .qs button { border:1px solid #c9d4f5; background:#fff; color:#2b3a67; border-radius:999px; padding:6px 14px; font-size:14px; cursor:pointer; }
+  .ask { display:flex; gap:8px; margin-top:10px; }
+  .ask input { flex:1; border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-size:15px; outline:none; }
+  .ask button { background:var(--blue); color:#fff; border:none; border-radius:12px; padding:0 20px; font-size:15px; font-weight:700; cursor:pointer; }
+  .vs { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .vs .card { margin:0; }
+  .vs h3 { font-size:15px; margin-bottom:8px; }
+  .vs ul { list-style:none; font-size:14px; color:var(--sub); }
+  .vs li { margin-bottom:6px; }
+  .vs .bad li::before { content:"✕ "; color:#e03131; font-weight:700; }
+  .vs .good li::before { content:"✓ "; color:var(--green); font-weight:700; }
+  .check { list-style:none; font-size:15px; }
+  .check li { padding:9px 0 9px 30px; position:relative; border-bottom:1px dashed var(--line); }
+  .check li:last-child { border-bottom:none; }
+  .check li::before { content:"✓"; position:absolute; left:2px; top:9px; width:20px; height:20px; border-radius:50%; background:#e6f7ee; color:var(--green); text-align:center; line-height:20px; font-size:13px; font-weight:700; }
+  .check small { display:block; color:var(--sub); font-size:13px; }
+  .plan { background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px; margin-bottom:12px; position:relative; }
+  .plan.hot { border:2px solid var(--blue); }
+  .plan .tag { position:absolute; top:-11px; right:16px; background:var(--blue); color:#fff; font-size:12px; border-radius:999px; padding:2px 12px; }
+  .plan .name { font-weight:700; font-size:16px; }
+  .plan .amount { font-size:26px; font-weight:800; color:#2b3a67; margin:4px 0; }
+  .plan .amount small { font-size:13px; color:var(--sub); font-weight:400; }
+  .plan ul { list-style:none; font-size:14px; color:#374151; }
+  .plan li::before { content:"✓ "; color:var(--blue); font-weight:700; }
+  .note { font-size:13px; color:var(--sub); margin-top:8px; }
+  .steps { counter-reset:step; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px 14px 58px; position:relative; margin-bottom:10px; font-size:15px; }
+  .step b { display:block; }
+  .step span { color:var(--sub); font-size:14px; }
+  .step::before { counter-increment:step; content:counter(step); position:absolute; left:16px; top:16px; width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--blue2)); color:#fff; text-align:center; line-height:28px; font-weight:700; }
+  details { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-bottom:10px; }
+  summary { font-weight:700; font-size:15px; cursor:pointer; }
+  details p { color:var(--sub); font-size:14px; margin-top:8px; }
+  .promise { background:linear-gradient(135deg,#1c2a5e,#3b5bdb); color:#fff; border-radius:16px; padding:20px; }
+  .promise h3 { font-size:17px; margin-bottom:8px; }
+  .promise p { font-size:14px; opacity:.94; }
+  .cta { position:fixed; left:0; right:0; bottom:0; background:rgba(255,255,255,.96); border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); display:flex; gap:10px; justify-content:center; }
+  .cta a { flex:1; max-width:310px; text-align:center; text-decoration:none; border-radius:12px; padding:13px; font-weight:700; font-size:15px; }
+  .cta .wechat { background:var(--green); color:#fff; }
+  .cta .tel { background:#eef2ff; color:#2b3a67; }
+  footer { text-align:center; color:#9aa3b5; font-size:12px; margin-top:36px; line-height:1.9; }
+</style>
+</head>
+<body>
+<header>
+  <span class="badge">信阳本地 · 万花智能 AI</span>
+  <h1>顾客半夜问价格<br>也有人秒回</h1>
+  <p>给餐饮、美发、教培商家装一个 AI 客服：<br>扫码咨询、自动回复、预约自动收集，你只管做生意。</p>
+  <div class="hero-points"><span>24 小时在线</span><span>先免费做样品</span><span>明码标价</span><span>本地上门沟通</span></div>
+  <div class="phone">
+    <div class="bar"><div class="avatar">AI</div><div><b>店铺 AI 客服</b><small>● 在线，秒回</small></div></div>
+    <div class="msg user">你们几点关门？能订座吗？<span class="time">23:47</span></div>
+    <div class="msg bot">我们营业到晚上 10 点。订座可以的，告诉我人数和时间，我马上帮您记下来，老板明早确认后回复您。</div>
+    <div class="msg user">明天中午 4 个人</div>
+    <div class="msg bot">好的，已记下：明天中午 4 位。留个手机号，到店报手机号就行。</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <h2>这些场景，你是不是天天遇到</h2>
+    <div class="pain">
+      <div class="card"><div class="big">🌙</div><p>晚上顾客问价格<br>第二天才看到，人已经去了别家</p></div>
+      <div class="card"><div class="big">✂️</div><p>正忙着干活<br>手机消息一条接一条</p></div>
+      <div class="card"><div class="big">🔁</div><p>“多少钱”“几点开门”<br>同样的话每天回几十遍</p></div>
+      <div class="card"><div class="big">📝</div><p>预约记在聊天记录里<br>翻半天还容易漏</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>亲自试一试</h2>
+    <p class="sub">选你的行业，点问题或者直接打字问。正式版换成你店里的菜单、价目和课程，回答的就是你家的信息。</p>
+    <div class="tabs">
+      <button data-shop="food" class="on">🍜 餐饮奶茶</button>
+      <button data-shop="salon">💇 美容美发</button>
+      <button data-shop="edu">🎓 教培机构</button>
+    </div>
+    <div class="card">
+      <div class="chat" id="chat"></div>
+      <div class="qs" id="qs"></div>
+      <div class="ask">
+        <input id="askInput" placeholder="打字问问，比如：多少钱？">
+        <button id="askBtn">发送</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>装上之后，区别在哪</h2>
+    <div class="vs">
+      <div class="card bad"><h3>现在</h3><ul>
+        <li>顾客等回复，等不到就走</li>
+        <li>老板边干活边回消息</li>
+        <li>预约靠脑子记、聊天记录翻</li>
+        <li>活动宣传想起来才发</li>
+      </ul></div>
+      <div class="card good"><h3>装了 AI 客服</h3><ul>
+        <li>顾客问题秒回，半夜也有人接</li>
+        <li>常见问题自动答，你只处理要紧的</li>
+        <li>预约姓名电话自动整理好</li>
+        <li>海报和文案每月有人帮你做</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>顾客从哪来，就在哪接</h2>
+    <p class="sub">不用改变你现在的经营方式。</p>
+    <div class="card"><h3>💬 微信顾客</h3><p class="desc">官方微信客服通道：店里贴个码、朋友圈发个链接，顾客点开就能聊。公众号、小程序里的咨询也能接，不封号。</p></div>
+    <div class="card"><h3>🛵 美团 / 淘宝顾客</h3><p class="desc">平台里的咨询，用平台自带的智能客服，我帮你把常见问题、自动回复、活动话术全部配好。</p></div>
+    <div class="card"><h3>🌐 网页顾客</h3><p class="desc">给你做店铺展示页，菜单、价目、课程一目了然，带在线咨询入口，发给顾客就能看。</p></div>
+  </section>
+
+  <section>
+    <h2>你最终拿到什么</h2>
+    <div class="card"><ul class="check">
+      <li>一个能扫码咨询的 AI 客服<small>顾客扫码或点链接就能聊，不用下载任何东西</small></li>
+      <li>你店里的专属知识库<small>菜单、价目、课程、营业时间，按你的资料原样回答</small></li>
+      <li>预约自动收集<small>姓名、电话、时间整理好发给你，不用翻聊天记录</small></li>
+      <li>拿不准的问题转给你<small>AI 不乱承诺，超出范围的留话等你亲自回</small></li>
+      <li>教会你怎么改内容<small>改价格、换活动，自己动手或找我都行</small></li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2>服务与价格</h2>
+    <p class="sub">明码标价，先看样品再决定。谈好再开工，分段付款。</p>
+    <div class="plan">
+      <div class="name">体验样品</div>
+      <div class="amount">免费</div>
+      <ul><li>免费帮做一个样品：客服演示 / 宣传图 / 文案三选一</li><li>看完效果再决定要不要继续</li></ul>
+    </div>
+    <div class="plan hot">
+      <span class="tag">多数商家选这个</span>
+      <div class="name">基础版</div>
+      <div class="amount">800–1500 元 <small>一次性</small></div>
+      <ul><li>AI 客服搭建（微信 / 网页都能接）</li><li>录入菜单、价目表或课程表</li><li>预约信息自动收集</li><li>教会你怎么改内容</li></ul>
+    </div>
+    <div class="plan">
+      <div class="name">维护版</div>
+      <div class="amount">200–500 元 <small>/ 月</small></div>
+      <ul><li>每月更新菜单、活动、课程信息</li><li>节日海报和朋友圈文案</li><li>有问题随时调整</li></ul>
+    </div>
+    <p class="note">价格按店面规模和需求定，定金—交付—尾款分段付，不满意不付尾款。</p>
+  </section>
+
+  <section>
+    <h2>合作就三步</h2>
+    <div class="steps">
+      <div class="step"><b>加微信聊聊</b><span>说说你店里最头疼的是回消息、预约还是宣传。</span></div>
+      <div class="step"><b>我免费做样品</b><span>用你的菜单或价目表做一个演示，你亲自试。</span></div>
+      <div class="step"><b>满意再正式搭建</b><span>不满意就当交个朋友，不收一分钱。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="promise">
+      <h3>为什么可以放心试</h3>
+      <p>我是信阳本地的，跑得了和尚跑不了庙。先免费做样品、看效果再谈钱；价格写在页面上，不搞先低价后加价；AI 回答只用你给的资料，不替你乱承诺客流和效果——我只承诺把东西做好、教会你用。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>老板常问的</h2>
+    <details><summary>AI 回错了怎么办？</summary><p>价格、时间这类关键信息按你给的资料原样回复，不乱编；拿不准的问题会留话让你亲自回。</p></details>
+    <details><summary>我要准备什么？</summary><p>一张菜单、价目表或课程表的照片就行，剩下的我来录入和调试。</p></details>
+    <details><summary>顾客需要下载东西吗？</summary><p>不用。扫码或点链接，在微信里直接就能聊。</p></details>
+    <details><summary>后续改价格、换活动怎么办？</summary><p>维护版包含每月更新；也可以教会你自己改，改完马上生效。</p></details>
+    <details><summary>多久能上线？</summary><p>资料齐全的话，基础版一般 2–3 天交付，先给你验收再付尾款。</p></details>
+  </section>
+
+  <footer>万花智能 AI · 信阳本地商家 AI 服务<br>邮箱 hello@songyijie.cn<br>页面为演示效果，正式内容以沟通为准</footer>
+</div>
+
+<div class="cta">
+  <a class="wechat" href="#" onclick="navigator.clipboard&&navigator.clipboard.writeText('syj17821019589');alert('微信号 syj17821019589 已复制，去微信添加好友粘贴即可');return false;">加微信聊聊</a>
+  <a class="tel" href="tel:18659223414">打电话</a>
+</div>
+
+<script>
+var SHOPS = {
+  food: { name:'餐饮奶茶', greet:'您好，我是店里的 AI 客服。菜单、价格、订座都可以问我。',
+    qa:[['几点关门？','我们营业到晚上 10 点，9 点半后只接外带哦。'],
+        ['招牌多少钱？','招牌牛肉面 18 元，招牌奶茶 12 元。现在第二杯半价，要帮您留一份吗？'],
+        ['能订座吗？','可以的。告诉我人数和时间，我马上帮您记下来，老板确认后回复您。'],
+        ['有外卖吗？','有的，美团和饿了么都能点，搜店名就行。也可以加微信提前点单，到店不用等。']],
+    keys:[['关门|营业|几点','我们营业到晚上 10 点，9 点半后只接外带哦。'],
+          ['多少钱|价格|菜单','招牌牛肉面 18 元，招牌奶茶 12 元。完整菜单我可以发您图片看看。'],
+          ['订座|订位|预约','可以的。告诉我人数和时间，我帮您记下来。'],
+          ['外卖|配送','美团和饿了么都能点，搜店名就行。'],
+          ['地址|在哪|位置','我们在市中心，导航搜店名就能到，门口有停车位。']] },
+  salon: { name:'美容美发', greet:'您好，我是店里的 AI 客服。项目价格、预约时间都可以问我。',
+    qa:[['烫发多少钱？','烫发 298 元起，含洗剪吹。具体看发长，您大概是什么发型？我帮您估一下。'],
+        ['周六下午有空吗？','周六下午 3 点和 5 点还有空位。您想约哪个？留下手机号我帮您记上。'],
+        ['要等多久？','现在前面有 2 位，大概等 30 分钟。您可以先预约，到点再来，不用干等。'],
+        ['染发伤头发吗？','我们用的是植物染膏，染前会做头皮隔离。您可以先来店里免费做个发质检测。']],
+    keys:[['多少钱|价格','剪发 48 元，烫发 298 元起，染发 268 元起，都含洗剪吹。'],
+          ['预约|有空|周六|周日','可以帮您约。告诉我想约的时间和手机号，我记下来，老板确认后回复您。'],
+          ['等多久|排队','现在大概等 30 分钟。先预约的话到点就能做，不用干等。'],
+          ['地址|在哪|位置','我们在市中心，导航搜店名就能到。']] },
+  edu: { name:'教培机构', greet:'您好，我是机构的 AI 客服。课程、学费、试听都可以问我。',
+    qa:[['孩子 6 岁能学吗？','可以的，我们有 5–7 岁启蒙班，周六上午上课。先免费试听一节，您看这周方便吗？'],
+        ['学费多少？','一学期 2400 元，16 节课，含教材。试听满意再报名，不用先交钱。'],
+        ['怎么约试听？','留下孩子年龄和您的手机号，我帮您约最近的一节试听，老师会提前联系您。'],
+        ['能退费吗？','开课前全额退，开课后按剩余课时退，合同里写得清清楚楚。']],
+    keys:[['多少钱|学费|价格','一学期 2400 元，16 节课含教材。试听满意再报名。'],
+          ['试听|体验','可以免费试听一节。留下孩子年龄和手机号，我帮您约时间。'],
+          ['几岁|年龄|孩子','我们招 4–12 岁，按年龄分班。您家孩子几岁？我帮您看适合哪个班。'],
+          ['退费|退款','开课前全额退，开课后按剩余课时退。'],
+          ['地址|在哪|位置','我们在市中心，导航搜机构名就能到。']] }
+};
+var cur = 'food';
+var chat = document.getElementById('chat'), qs = document.getElementById('qs');
+function add(text, cls){
+  var d = document.createElement('div');
+  d.className = 'msg ' + cls; d.textContent = text;
+  chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+}
+function render(){
+  chat.innerHTML = ''; qs.innerHTML = '';
+  add(SHOPS[cur].greet, 'bot');
+  SHOPS[cur].qa.forEach(function(pair){
+    var b = document.createElement('button');
+    b.textContent = pair[0];
+    b.onclick = function(){ add(pair[0],'user'); setTimeout(function(){ add(pair[1],'bot'); }, 500); };
+    qs.appendChild(b);
+  });
+}
+document.querySelectorAll('.tabs button').forEach(function(btn){
+  btn.onclick = function(){
+    document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.remove('on'); });
+    btn.classList.add('on'); cur = btn.dataset.shop; render();
+  };
+});
+function ask(){
+  var input = document.getElementById('askInput');
+  var q = input.value.trim(); if(!q) return;
+  add(q,'user'); input.value = '';
+  var ans = '这个问题我先记下来，老板看到会亲自回复您。您也可以点上面的常见问题看看。';
+  var keys = SHOPS[cur].keys;
+  for(var i=0;i<keys.length;i++){ if(new RegExp(keys[i][0]).test(q)){ ans = keys[i][1]; break; } }
+  setTimeout(function(){ add(ans,'bot'); }, 550);
+}
+document.getElementById('askBtn').onclick = ask;
+document.getElementById('askInput').addEventListener('keydown', function(e){ if(e.key==='Enter') ask(); });
+render();
+</script>
+</body>
+</html>
